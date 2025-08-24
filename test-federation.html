@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Module Federation</title>
+</head>
+<body>
+  <h1>Testing Module Federation</h1>
+  <p>Open browser console to check if remoteEntry.js loads correctly</p>
+  
+  <script>
+    // Test if the remote entry is accessible
+    fetch('http://localhost:5179/assets/remoteEntry.js')
+      .then(response => {
+        if (response.ok) {
+          console.log('✅ Remote entry is accessible');
+          return response.text();
+        } else {
+          console.error('❌ Remote entry not accessible:', response.status);
+        }
+      })
+      .then(text => {
+        if (text) {
+          console.log('Remote entry size:', text.length, 'bytes');
+          console.log('First 200 chars:', text.substring(0, 200));
+        }
+      })
+      .catch(error => {
+        console.error('❌ Error fetching remote entry:', error);
+      });
+  </script>
+</body>
+</html>

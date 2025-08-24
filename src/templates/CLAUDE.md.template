@@ -1,0 +1,309 @@
+# {{PROJECT_NAME}} - AI Assistant Instructions
+
+## 🔴 CRITICAL: CONTEXT.md UPDATE REQUIREMENT (MANDATORY)
+
+**AFTER EVERY PROMPT EXECUTION, YOU MUST UPDATE CONTEXT.md**
+
+This is NON-NEGOTIABLE. The CONTEXT.md file is our single source of truth for project history and must be kept current. This ensures continuity even after AI context resets or session changes.
+
+### When to Update CONTEXT.md:
+- ✅ After completing ANY task
+- ✅ After making ANY code changes
+- ✅ After fixing ANY bugs
+- ✅ After updating ANY documentation
+- ✅ After ANY git operations (commits, merges, PRs)
+- ✅ At the END of EVERY prompt response
+
+### What to Include:
+- Task completed (with ID if applicable)
+- Files modified/created/deleted
+- Key decisions made
+- Problems encountered and solutions
+- Current repository state
+- Session timestamp
+
+### Update Location:
+- Add to "Session History" section
+- Update "Current State" if needed
+- Update metrics/statistics if changed
+
+**REMEMBER: If you don't update CONTEXT.md, critical project history will be lost!**
+
+## Project Overview
+
+**{{PROJECT_NAME}}** - {{PROJECT_DESCRIPTION}}
+
+### Key Features
+{{KEY_FEATURES}}
+
+### Tech Stack
+{{TECH_STACK}}
+
+### Architecture
+{{ARCHITECTURE}}
+
+## IMPORTANT: Development Workflow Instructions
+
+The following instructions MUST be followed for all development tasks. These ensure consistency and quality across the project.
+
+### Task Execution Workflow (MANDATORY)
+When executing any development task:
+- Review: `.agent/instructions/task-execution-workflow.md`
+- CRITICAL: `.agent/instructions/critical-column-restrictions.md`
+
+### Git Workflow for Task Development (MANDATORY)
+When starting ANY task development:
+- **Quick Reference**: `.agent/instructions/git-task-workflow-summary.md`
+- **Full Details**: `.agent/instructions/git-automation-workflow.md`
+- **CRITICAL WORKFLOW**:
+  1. **ENSURE CLEAN WORKING DIRECTORY FIRST**:
+     - Run `git status` to check for uncommitted changes
+     - If changes exist, commit and push them to appropriate branch
+     - NEVER start a task with uncommitted changes
+  2. ALWAYS checkout main branch: `git checkout main && git pull`
+  3. VERIFY clean state: `git status` must show "working tree clean"
+  4. ALWAYS create task-specific branch: `git checkout -b task/{TASK-ID}` (e.g., task/1-user-auth)
+  5. ALWAYS implement changes on the task branch
+  6. ALWAYS push ALL changes to the task branch before marking as developed
+  7. NEVER develop directly on main branch
+  8. Branch name is stored with task for PR creation when human-approved
+
+### Design Phase
+Always follow the design instructions before implementing any feature:
+- Review: `.agent/instructions/design.md`
+
+### Frontend Development
+When working on frontend code:
+- Review: `.agent/instructions/frontend.md`
+- Component size limit: 50 lines maximum
+- Use Tailwind CSS for styling (no custom CSS)
+- Follow React 19 best practices
+- Maintain TypeScript strict mode
+
+### Backend Development
+When working on backend code:
+- Review: `.agent/instructions/backend.md`
+- Use Convex for all database operations
+- Implement real-time subscriptions where applicable
+- Follow service pattern for business logic
+
+### Unit Testing
+When writing unit tests:
+- Review: `.agent/instructions/unit-testing.md`
+- Minimum 95% code coverage
+- Test behavior, not implementation
+- Use Testing Library best practices
+
+### Integration Testing
+When writing integration tests:
+- Review: `.agent/instructions/integration-testing.md`
+- Test complete user flows
+- Mock external dependencies
+- Verify error scenarios
+
+### Source Control
+For all git operations and commits:
+- Review: `.agent/instructions/source-control.md`
+- Use conventional commit messages
+- Keep commits atomic and focused
+- Write clear, descriptive commit messages
+
+### Task Creation
+When creating development tasks:
+- Review: `.agent/instructions/task-creation.md`
+- **TASK NAMING CONVENTION**: 
+  - Format: `{NUMBER}-{short-description}`
+  - NUMBER: Incremental, unique across all tasks (1, 2, 3, ...)
+  - Short description: 2-3 words, lowercase, hyphenated
+  - Examples: `1-user-auth`, `2-dark-mode`, `3-fix-login`
+  - NEVER reuse numbers
+
+### Feature Creation
+When creating feature specifications:
+- Review: `.agent/instructions/feature-creation.md`
+
+### Epic Creation
+When creating strategic epics:
+- Review: `.agent/instructions/epic-creation.md`
+
+## Project-Specific Guidelines
+
+### Code Quality Standards
+- **NO COMMENTS** - Write self-documenting code
+- **STRICT TYPES** - Never use 'any' type
+- **SMALL COMPONENTS** - Maximum 50 lines
+- **TEST EVERYTHING** - 95% coverage minimum
+- **UPDATE CONTEXT** - After every session
+- **FOLLOW PATTERNS** - Consistency is key
+- **CLEAN COMMITS** - Conventional format
+
+### Component Structure
+```typescript
+// components/FeatureName/index.tsx
+export { FeatureName } from './FeatureName';
+
+// components/FeatureName/FeatureName.tsx
+import React from 'react';
+import { FeatureNameProps } from './types';
+
+export const FeatureName: React.FC<FeatureNameProps> = ({ 
+  prop1, 
+  prop2 
+}) => {
+  // Component logic here (max 50 lines)
+  return <div>...</div>;
+};
+
+// components/FeatureName/types.ts
+export interface FeatureNameProps {
+  prop1: string;
+  prop2: number;
+}
+```
+
+### Testing Requirements
+- Write tests FIRST (TDD approach)
+- Test user behavior, not implementation
+- Mock external dependencies
+- Test error states and edge cases
+- Maintain 95% code coverage
+
+### Git Commit Messages
+```bash
+# ✅ Good commit messages
+feat: add user authentication
+fix: resolve login timeout issue
+refactor: extract validation logic
+test: add coverage for auth service
+docs: update API documentation
+
+# ❌ Bad commit messages
+update files
+fix bug
+changes
+WIP
+```
+
+## Common Development Tasks
+
+### Adding a New Feature
+1. Create task in board
+2. Move to ready_for_development
+3. Create feature branch: `git checkout -b task/{TASK-ID}`
+4. Write tests first (TDD)
+5. Implement feature
+6. Ensure all tests pass
+7. Update CONTEXT.md
+8. Commit with conventional message
+9. Push to feature branch
+10. Mark task as developed
+
+### Fixing a Bug
+1. Create bug task
+2. Write failing test that reproduces bug
+3. Implement fix
+4. Verify test passes
+5. Run full test suite
+6. Update CONTEXT.md
+7. Commit and push
+
+### Refactoring Code
+1. Ensure tests exist for code being refactored
+2. Make incremental changes
+3. Run tests after each change
+4. Keep commits atomic
+5. Update documentation if needed
+
+## Board Columns and Workflow
+
+### Column Definitions
+1. **new_task**: Newly created tasks awaiting refinement
+2. **ready_for_development**: Tasks ready with clear requirements
+3. **in_development**: Currently being worked on
+4. **developed**: Development complete, awaiting review
+5. **human_approved**: Reviewed and approved
+6. **done**: Completed and deployed
+
+### Task Movement Rules
+- Only execute tasks from `ready_for_development`
+- Move to `in_development` before starting work
+- Move to `developed` only when ALL tests pass
+- Never skip columns in the workflow
+- Update task status in real-time
+
+## Error Handling
+
+### Standard Error Pattern
+```typescript
+try {
+  const result = await operation();
+  return { success: true, data: result };
+} catch (error) {
+  const message = error instanceof Error 
+    ? error.message 
+    : 'An unexpected error occurred';
+  
+  return { 
+    success: false, 
+    error: message 
+  };
+}
+```
+
+## Performance Guidelines
+
+### React Optimization
+- Use `useMemo` for expensive computations
+- Use `useCallback` for stable function references
+- Implement code splitting with React.lazy
+- Avoid unnecessary re-renders
+- Profile performance regularly
+
+### Database Optimization
+- Use Convex indexes effectively
+- Implement pagination for large datasets
+- Cache frequently accessed data
+- Use real-time subscriptions wisely
+- Batch operations when possible
+
+## Debugging Tips
+
+### Common Issues and Solutions
+1. **State not updating**: Check for immutable updates
+2. **Type errors**: Run `npm run typecheck`
+3. **Test failures**: Check test isolation
+4. **Build errors**: Clear cache and rebuild
+5. **Convex errors**: Check deployment status
+
+### Debug Commands
+```bash
+# Type checking
+npm run typecheck
+
+# Run tests
+npm test
+
+# Run specific test file
+npm test -- path/to/test
+
+# Check bundle size
+npm run build
+
+# Convex debugging
+npx convex dashboard
+npx convex logs
+```
+
+## Remember
+
+1. **ALWAYS UPDATE CONTEXT.md** - Critical for continuity
+2. **FOLLOW WORKFLOWS** - Use .agent/instructions
+3. **TEST FIRST** - TDD approach always
+4. **SMALL COMMITS** - Atomic and focused
+5. **CLEAN CODE** - Self-documenting
+6. **TRACK PROGRESS** - Update task status
+7. **QUALITY FIRST** - Never compromise
+
+---
+
+*These instructions are mandatory for maintaining code quality and project consistency. Always refer to the .agent/instructions folder for detailed workflows.*

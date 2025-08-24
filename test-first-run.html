@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test First Run Detection</title>
+</head>
+<body>
+  <h1>Testing First Run Detection</h1>
+  <p>Open the browser console and check the application at <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
+  
+  <div style="margin: 20px 0;">
+    <button onclick="clearFirstRun()">Clear First Run Data</button>
+    <button onclick="markCompleted()">Mark First Run Completed</button>
+    <button onclick="checkStatus()">Check Status</button>
+  </div>
+  
+  <div id="status" style="padding: 20px; background: #f5f5f5; border-radius: 8px;">
+    <pre id="output">Click a button to test...</pre>
+  </div>
+  
+  <script>
+    function clearFirstRun() {
+      localStorage.removeItem('meta-app-first-run');
+      localStorage.removeItem('meta-app-first-run-completed');
+      document.getElementById('output').textContent = 'Cleared first run data. Refresh the app to see onboarding.';
+    }
+    
+    function markCompleted() {
+      localStorage.setItem('meta-app-first-run-completed', 'true');
+      localStorage.setItem('meta-app-first-run', 'false');
+      document.getElementById('output').textContent = 'Marked first run as completed. Refresh the app to see normal interface.';
+    }
+    
+    function checkStatus() {
+      const firstRun = localStorage.getItem('meta-app-first-run');
+      const completed = localStorage.getItem('meta-app-first-run-completed');
+      
+      document.getElementById('output').textContent = JSON.stringify({
+        'meta-app-first-run': firstRun,
+        'meta-app-first-run-completed': completed,
+        interpretation: !completed && firstRun !== 'false' ? 'Will show onboarding' : 'Will show normal app'
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

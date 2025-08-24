@@ -1,0 +1,171 @@
+# {{PROJECT_NAME}} Project Context
+
+## Project Overview
+
+**{{PROJECT_NAME}}** - {{PROJECT_DESCRIPTION}}
+
+### Core Purpose
+{{APPLICATION_DESCRIPTION}}
+
+## Technical Architecture
+
+### Tech Stack
+{{TECH_STACK}}
+
+### Architecture Principles
+{{ARCHITECTURE}}
+
+### Project Structure
+```
+{{PROJECT_NAME}}/
+├── src/
+│   ├── components/           # React components
+│   ├── services/            # Business logic
+│   ├── hooks/              # Custom React hooks
+│   ├── utils/              # Utility functions
+│   └── types/              # TypeScript definitions
+├── convex/                 # Convex backend
+│   ├── _generated/         # Auto-generated Convex files
+│   └── *.ts               # Convex functions
+├── public/                # Static assets
+└── tests/                # Test files
+```
+
+## Key Features
+
+{{KEY_FEATURES}}
+
+## Development Workflow
+
+### Column Definitions
+1. **New**: Newly created tasks awaiting refinement
+2. **Ready**: Tasks ready for development with clear requirements
+3. **In Development**: Currently being worked on
+4. **Developed**: Development complete, awaiting review
+5. **Approved**: Reviewed and approved for deployment
+6. **Done**: Completed and deployed to production
+
+### Git Workflow
+- Feature branches: `feature/description`
+- Task branches: `task/{TASK-ID}`
+- Conventional commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`
+- PR-based review process
+
+## Implementation Approach
+
+{{IMPLEMENTATION_APPROACH}}
+
+## Development Phases
+
+{{DEVELOPMENT_PHASES}}
+
+## Current State
+
+### Initial Tasks
+{{INITIAL_TASKS}}
+
+### Technical Considerations
+{{TECHNICAL_CONSIDERATIONS}}
+
+## Environment Variables
+
+```env
+# Convex Configuration (REQUIRED)
+VITE_CONVEX_URL=                    # Your Convex deployment URL
+CONVEX_DEPLOYMENT=                   # Deployment identifier
+
+# Module Federation (if applicable)
+VITE_KANBAN_REMOTE_URL=             # Remote module URL
+
+# AI Configuration (Optional)
+VITE_ANTHROPIC_API_KEY=             # Claude API key
+
+# GitHub Integration (Optional)
+GITHUB_TOKEN=                        # Personal access token
+GITHUB_OWNER=                        # Organization or user
+GITHUB_REPO=                         # Repository name
+```
+
+## Common Commands
+
+```bash
+# Development
+npm run dev                  # Start dev server with Convex
+npm run build               # Build for production
+npm run preview             # Preview production build
+
+# Testing
+npm run test                # Run unit tests
+npm run test:coverage       # Generate coverage report
+
+# Code Quality
+npm run lint                # Run ESLint
+npm run type-check          # TypeScript validation
+
+# Convex
+npx convex dev              # Start Convex in dev mode
+npx convex deploy           # Deploy to production
+npx convex dashboard        # Open Convex dashboard
+```
+
+## Session History
+
+### {{INITIALIZATION_DATE}} - Project Initialization
+- Project created from meta-application template
+- Initial configuration completed
+- Convex database provisioned
+- {{TASK_COUNT}} initial tasks created
+- Development environment setup complete
+
+## Troubleshooting
+
+### Common Issues
+1. **Convex connection issues**: Check VITE_CONVEX_URL in .env.local
+2. **Module Federation errors**: Ensure remote modules are running
+3. **Type errors**: Run `npm run type-check` to identify issues
+4. **Build failures**: Clear node_modules and reinstall
+
+### Recovery Procedures
+1. **Clear all data**: `localStorage.clear()` in browser console
+2. **Rebuild deps**: `rm -rf node_modules && npm install`
+3. **Reset Convex**: `npx convex dev --once` to reprovision
+
+## Future Enhancements
+
+### Planned Features
+{{SUGGESTED_ENHANCEMENTS}}
+
+### Technical Debt
+- [ ] Add comprehensive error handling
+- [ ] Implement retry logic for API failures
+- [ ] Add progress indicators for long operations
+- [ ] Optimize bundle size with code splitting
+
+## Important Notes
+
+### For AI Assistants
+- Always update this CONTEXT.md file after significant changes
+- Follow the established project structure and patterns
+- Use TypeScript strict mode for all new code
+- Write self-documenting code without comments
+- Ensure 95% test coverage for new features
+
+### For Developers
+- This project was generated from the meta-application template
+- Follow conventional commit messages for clear history
+- Keep dependencies up to date
+- Document architectural decisions
+
+## References
+
+### Documentation
+- [Convex Documentation](https://docs.convex.dev)
+- [React Documentation](https://react.dev)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs)
+- [Vite Documentation](https://vitejs.dev)
+
+---
+
+*Last Updated: {{INITIALIZATION_DATE}}*
+*Version: 1.0.0*
+*Generated from meta-application template*
